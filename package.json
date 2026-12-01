@@ -1,0 +1,9 @@
+{
+  "name": "solar-share",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SolarShare — community solar marketplace (frontend + backend monorepo)",
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
