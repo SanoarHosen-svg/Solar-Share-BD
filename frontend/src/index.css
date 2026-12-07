@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  /* SolarShare BD — Helios & Forest Design Tokens */
+  --ss-bg-canvas: #F7F8F5;
+  --ss-bg-surface: #FFFFFF;
+  --ss-bg-subtle: #EFF2EC;
+  --ss-bg-forest: #0B2B22;
+  --ss-bg-forest-mid: #134E3A;
+
+  --ss-ink-primary: #0F1F1A;
+  --ss-ink-secondary: #4A5D55;
+  --ss-ink-muted: #72857D;
+
+  --ss-accent-emerald: #059669;
+  --ss-accent-solar: #D97706;
+  --ss-accent-solar-bright: #F59E0B;
+
+  --ss-border: #E2E7DF;
+  --ss-border-strong: #CBD4C7;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--ss-border);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ss-bg-canvas);
+    color: var(--ss-ink-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C7D0C4;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9AA897;
+  }
+}
+
+/* Structural Surfaces */
+.ss-surface {
+  background: var(--ss-bg-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 12px;
+}
+
+.ss-panel {
+  background: var(--ss-bg-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 14px;
+}
+
+/* Subtle Grid Pattern for Energy-Tech Sections */
+.ss-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(19, 78, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 78, 58, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Dhaka city image behind the landing page search experience */
+.ss-landing-hero {
+  isolation: isolate;
+  background-image:
+    linear-gradient(90deg, rgba(247, 248, 245, 0.48) 0%, rgba(247, 248, 245, 0.34) 48%, rgba(247, 248, 245, 0.20) 100%),
+    url('/dhaka-landing.png');
+  background-size: cover;
+  background-position: center 46%;
+}
+
+.ss-explore-card {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.76)),
+    url('/explore-solar.jpg');
+  background-size: cover;
+  background-position: center 62%;
+}
+
+.ss-search-results-page {
+  background-color: #F7F8F5;
+  background-image:
+    linear-gradient(rgba(247, 248, 245, 0.05), rgba(247, 248, 245, 0.55)),
+    url('/search-solar-background.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: scroll;
+}
+
+.ss-solar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+}
+
+.ss-grid-bg-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out), opacity 160ms var(--ease-out);
+  cursor: pointer;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-sm {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.btn-primary {
+  background: #0B2B22;
+  color: #FFFFFF;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #134E3A;
+}
+.btn-accent {
+  background: #F59E0B;
+  color: #0F1F1A;
+}
+.btn-accent:hover:not(:disabled) {
+  background: #D97706;
+  color: #FFFFFF;
+}
+.btn-secondary {
+  background: #FFFFFF;
+  color: #0F1F1A;
+  border: 1px solid var(--ss-border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #EFF2EC;
+}
+.btn-ghost {
+  color: #4A5D55;
+  background: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #EFF2EC;
+  color: #0F1F1A;
+}
+
+/* Form Controls */
+.ss-input {
+  width: 100%;
+  border: 1px solid var(--ss-border-strong);
+  border-radius: 10px;
+  background: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--ss-ink-primary);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.ss-input::placeholder {
+  color: var(--ss-ink-muted);
+}
+.ss-input:focus {
+  outline: none;
+  border-color: #134E3A;
+  box-shadow: 0 0 0 3px rgba(19, 78, 58, 0.12);
+}
+
+.ss-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ss-ink-secondary);
+  margin-bottom: 6px;
+}
